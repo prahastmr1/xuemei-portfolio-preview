@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Xuemei Cao · Design Director</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141414}
+html{scroll-behavior:smooth}
+a{color:#FFFFFF;text-decoration:none}a:hover{color:#BDBDBD}
+.nav a{color:#FFFFFF}.nav a:hover{color:#BDBDBD}
+.card{overflow:hidden;border-radius:6px;background:#262626;transition:transform .35s ease, box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.55)}
+.card img{transition:transform .8s ease}
+.card:hover img{transform:scale(1.06)}
+.card:hover .go{transform:translateX(8px)}
+.go{transition:transform .35s ease;display:inline-block}
+.tile{display:block;width:100%;padding:0;border:0;background:#262626;cursor:zoom-in;overflow:hidden;border-radius:4px}
+.tile img{transition:transform .6s ease}.tile:hover img{transform:scale(1.04)}
+.work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px}
+.w3{grid-column:span 3}.w2{grid-column:span 2}
+@media(max-width:820px){.work{grid-template-columns:repeat(1,minmax(0,1fr))}.w3,.w2{grid-column:span 1}.hero h1{font-size:52px !important}.ptitle{font-size:44px !important}}
+
+*{box-sizing:border-box}
+#app{font-family:Inter,system-ui,sans-serif;color:#fff;background:#141414;min-height:100vh}
+.topnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:22px 6vw;border-bottom:1px solid #2E2E2E}
+.brand{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:24px;letter-spacing:.02em;padding:10px 0}
+.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.tabs a{padding:14px 0 10px;border-bottom:2px solid transparent}.tabs a.on{border-bottom-color:#fff}
+main.pg{padding:64px 6vw 96px;display:flex;flex-direction:column;gap:40px}
+.back{align-self:flex-start;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:14px 22px;border:1px solid #5A5A5A;border-radius:999px}
+.head{display:flex;flex-direction:column;gap:20px;max-width:980px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#C4C4C4}
+.ptitle{margin:0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:76px;line-height:1;letter-spacing:-.03em}
+.head p{margin:0;font-size:18px;line-height:1.7;color:#C4C4C4}
+.facts{display:flex;flex-wrap:wrap;gap:20px 56px;padding:26px 0;border-top:1px solid #444;border-bottom:1px solid #444}
+.facts .k{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#A8A8A8;margin-bottom:6px}.facts .v{font-size:17px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:28px}
+.cards .card{display:flex;flex-direction:column;color:#fff}
+.cards .pic{aspect-ratio:3/1;overflow:hidden}.cards .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.cards .txt{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:22px 26px 26px}
+.cards .t{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.01em;margin-bottom:8px}.cards .m{font-size:14px;color:#C4C4C4}
+.tiles{display:grid;gap:24px;align-items:start}
+.tiles figure{margin:0;display:flex;flex-direction:column;gap:10px}.tiles img{display:block;width:100%;object-fit:cover}.tiles figcaption{font-size:14px;color:#C4C4C4}
+.more{margin:0;padding:20px 24px;background:#1E1E1E;border-radius:6px;font-size:15px;line-height:1.6;color:#C4C4C4;max-width:980px}.more strong{color:#fff}
+#zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+#zoom.on{display:flex}#zoom img{max-width:92vw;max-height:80vh;object-fit:contain}#zoom div{font-size:15px;color:#E0E0E0}
+#zoom button{position:absolute;top:20px;right:24px;min-width:44px;min-height:44px;padding:10px 18px;border:1px solid #8A8A8A;border-radius:999px;background:#141414;color:#fff;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+<nav class="topnav nav"><a class="brand" href="#/about">XUEMEI CAO</a><div class="tabs" id="tabs"></div></nav>
+<div id="about"><header class="hero" style="color: #FFFFFF; position: relative; min-height: 700px; display: flex; flex-direction: column; overflow: hidden">
+<img src="img/hero.jpg" alt="Concept illustration of a themed retail environment" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,12,22,0.95) 0%, rgba(8,12,22,0.82) 45%, rgba(8,12,22,0.25) 100%)"></div>
+
+
+<div style="position: relative; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 40px 6vw 80px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #E0E0E0">Design Director · Creative Director · Field Art Director · Scenic Designer</div>
+<h1 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 92px; line-height: 0.98; letter-spacing: -0.03em">Xuemei Cao<span style="display: block; font-weight: 400">Design Director</span></h1>
+<p style="margin: 0; font-size: 26px; line-height: 1.35; font-weight: 500; max-width: 640px">Creative vision, realized through every stage of design and production.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9C9C9; max-width: 600px">Theatrical productions, theme parks, branded retail, themed hospitality, and immersive attractions across North America, Asia, and the Middle East.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
+<a href="#work" style="color: #141414; background: #FFFFFF; font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; padding: 18px 30px; border-radius: 999px">Browse the work</a>
+<a href="#about" style="color: #FFFFFF; border: 1px solid rgba(255,255,255,0.6); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; padding: 17px 30px; border-radius: 999px">About Xuemei</a>
+</div>
+</div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px 0; padding: 64px 6vw 64px; border-bottom: 1px solid #333333">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding-right: 24px">
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #FFFFFF">25+</div>
+<div style="font-size: 15px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C4C4C4">Years of experience</div>
+</div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding-right: 24px">
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #FFFFFF">50+</div>
+<div style="font-size: 15px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C4C4C4">Theater productions</div>
+</div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #FFFFFF">10+</div>
+<div style="font-size: 15px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C4C4C4">Years in live entertainment</div>
+</div>
+</section>
+
+<section id="about" style="background: #2A2A2A; display: flex; flex-wrap: wrap; gap: 56px 80px; padding: 96px 6vw">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #FFFFFF">About</div>
+<h2 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Great environments do more than look beautiful.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #C4C4C4"><strong style="color: #FFFFFF">Xuemei Cao</strong> studied at the Central Academy of Drama in China and pursued graduate studies in the MFA Scenic Design program at the University of South Carolina. Her career began in the performing arts in China and expanded into the international themed entertainment industry, with professional experience at Adirondack Studios, Universal Creative, and Falcon's Creative Group.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #C4C4C4">Rooted in the performing arts and enriched by her cross-cultural experience, Xuemei explores the relationship between art, space, storytelling, and human experience. She believes that great environments invite exploration, evoke emotions, and create lasting memories.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E5E5E5">
+<span style="border: 1px solid #444444; border-radius: 999px; padding: 9px 16px">Universal</span>
+<span style="border: 1px solid #444444; border-radius: 999px; padding: 9px 16px">Warner Bros.</span>
+<span style="border: 1px solid #444444; border-radius: 999px; padding: 9px 16px">Illumination</span>
+<span style="border: 1px solid #444444; border-radius: 999px; padding: 9px 16px">PEANUTS</span>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; gap: 24px; padding: 28px 0; border-top: 1px solid #444444">
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 28px; color: #FFFFFF; width: 44px; flex-shrink: 0">01</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase">Creative Strategy</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C4C4C4">Shaping creative vision and cohesive design strategies that integrate spatial storytelling, brand identity, visual language, and guest experience, carrying creative intent from blue-sky ideation through design development, fabrication, and final realization.</p>
+</div>
+</div>
+<div style="display: flex; gap: 24px; padding: 28px 0; border-top: 1px solid #444444">
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 28px; color: #FFFFFF; width: 44px; flex-shrink: 0">02</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase">Team Leadership</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C4C4C4">Leading multidisciplinary teams through creative direction, strategic planning, resource allocation, and design decision-making, while aligning clients, IP licensors, designers, and production partners around a shared creative vision.</p>
+</div>
+</div>
+<div style="display: flex; gap: 24px; padding: 28px 0; border-top: 1px solid #444444; border-bottom: 1px solid #444444">
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 28px; color: #FFFFFF; width: 44px; flex-shrink: 0">03</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase">Production Mastery</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C4C4C4">Bridging artistic vision and technical execution through extensive expertise in materials, fabrication methods, and thematic finishes, with fabrication reviews, sample approvals, and field art direction that protect feasibility and artistic quality.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="work" style="padding: 96px 6vw; background: #1E1E1E">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #FFFFFF">Portfolio</div>
+<h2 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 64px; line-height: 1; letter-spacing: -0.03em">Browse the work</h2>
+</div>
+<div style="font-size: 15px; color: #C4C4C4">Five disciplines, one continuous practice</div>
+</div>
+
+<div class="work">
+<a href="#/park" class="card w3" style="color: #FFFFFF; display: flex; flex-direction: column">
+<div style="aspect-ratio: 16 / 9; overflow: hidden"><img src="img/themepark.jpg" alt="Theme park concept at night" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 28px 30px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<h3 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 34px">Theme Park</h3>
+<span class="go" aria-hidden="true" style="font-size: 24px; color: #FFFFFF">→</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C4C4C4">Snoopy · Minion Land · Lake Monster · Adventure Island Water Park · AIO · How to Train Your Dragon · Dinoland</p>
+</div>
+</a>
+
+<a href="#/theater" class="card w3" style="color: #FFFFFF; display: flex; flex-direction: column">
+<div style="aspect-ratio: 16 / 9; overflow: hidden"><img src="img/theater.jpg" alt="Stage set under theatrical lighting" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 28px 30px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<h3 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 34px">Theater</h3>
+<span class="go" aria-hidden="true" style="font-size: 24px; color: #FFFFFF">→</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C4C4C4">Sunrise · Female Stage Beauty · Present Laughter · The Love Trap · Love in 1979 · Arcadia · Single Scene Opera · Meirenjiao · Rosencrantz and Guildenstern Are Dead · The Visit · Medea</p>
+</div>
+</a>
+
+<a href="#/finish" class="card w2" style="color: #FFFFFF; display: flex; flex-direction: column">
+<div style="aspect-ratio: 4 / 3; overflow: hidden"><img src="img/finish.jpg" alt="Sculpted rockwork finish" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 28px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<h3 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 28px">Theme Finish</h3>
+<span class="go" aria-hidden="true" style="font-size: 22px; color: #FFFFFF">→</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C4C4C4">Rockwork · Wood · Metal · Roof Tile · Brick &amp; Plaster · Sculpted Props · Stage Sets · Theater Backdrops</p>
+</div>
+</a>
+
+<a href="#/illustration" class="card w2" style="color: #FFFFFF; display: flex; flex-direction: column">
+<div style="aspect-ratio: 4 / 3; overflow: hidden"><img src="img/illustration.jpg" alt="Illustrated themed interior" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 28px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<h3 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 28px">Illustration</h3>
+<span class="go" aria-hidden="true" style="font-size: 22px; color: #FFFFFF">→</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C4C4C4">How to Train Your Dragon · Lake Monster · Adventure Island Water Park</p>
+</div>
+</a>
+
+<a href="#/painting" class="card w2" style="color: #FFFFFF; display: flex; flex-direction: column">
+<div style="aspect-ratio: 4 / 3; overflow: hidden"><img src="img/painting.jpg" alt="Landscape painting of a house in the woods" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 28px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<h3 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 28px">Painting</h3>
+<span class="go" aria-hidden="true" style="font-size: 22px; color: #FFFFFF">→</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C4C4C4">Oil Painting · Sketch · Chinese Painting</p>
+</div>
+</a>
+</div>
+</section>
+
+</div>
+<main class="pg" id="page" hidden></main>
+<footer id="contact" style="padding: 110px 6vw 40px; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #FFFFFF">Contact</div>
+<h2 style="margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02; letter-spacing: -0.03em; max-width: 900px">Have a story that needs a place to live?</h2>
+<a href="mailto:blossom.cao@gmail.com" style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 34px; border-bottom: 1px solid currentColor; padding-bottom: 6px; overflow-wrap: anywhere">blossom.cao@gmail.com</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; border-top: 1px solid #444444; font-size: 14px; color: #C4C4C4">
+<div>Xuemei Cao · North Narrative</div>
+<div style="display: flex; gap: 28px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px">
+<a href="#contact" style="padding: 14px 0">Twitter</a>
+<a href="#contact" style="padding: 14px 0">Facebook</a>
+<a href="#contact" style="padding: 14px 0">Instagram</a>
+</div>
+</div>
+</footer>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="zclose">Close</button><img id="zimg" alt=""><div id="zcap"></div></div>
+</div>
+<script>
+var D={"tabs": {"park": {"label": "Theme Park", "title": "Theme Park", "paras": ["Large-scale themed lands and attractions, from blue-sky concept through schematic design, fabrication buy-offs, and on-site installation."]}, "theater": {"label": "Theater", "title": "Theater", "paras": ["Twelve years as a professional set designer in live entertainment, 100+ productions, from intimate drama to large-scale spectacle."]}, "finish": {"label": "Theme Finish", "title": "Theme Finish", "minw": 460, "paras": ["Xuemei has worked as a theme finish artist and scenic charge artist for more than 10 years. She is highly skilled at creating faux surfaces, including stone, steel, and wood, using a wide range of techniques such as aging, washing, and spray painting. She is thoroughly familiar with paint systems and the coloring techniques of themed finishes.", "Her solid foundation in realistic painting also makes her skilled at painting back drops."], "tiles": [{"src": "img/fin_rock.jpg", "cap": "Rockwork", "ar": "1018 / 265"}, {"src": "img/fin_wood.jpg", "cap": "Wood", "ar": "1018 / 267"}, {"src": "img/fin_metal.jpg", "cap": "Metal", "ar": "1018 / 272"}, {"src": "img/fin_roof.jpg", "cap": "Roof Tile", "ar": "1018 / 309"}, {"src": "img/fin_brick.jpg", "cap": "Brick & Plaster", "ar": "1018 / 264"}, {"src": "img/fin_props.jpg", "cap": "Sculpted Props", "ar": "996 / 268"}, {"src": "img/fin_sets.jpg", "cap": "Stage Sets", "ar": "1018 / 205"}, {"src": "img/fin_backdrop.jpg", "cap": "Theater Backdrops", "ar": "1018 / 271"}], "more": ""}, "illustration": {"label": "Illustration", "title": "Illustration", "minw": 380, "paras": ["The hand-drawn artwork behind the built work, pencil sketches, watercolor renderings, and annotated wall elevations gathered in one place: the Viking totems illustrated for How to Train Your Dragon, theatre set renderings in pencil and watercolor, and the Lake Monster wall elevations, reference images and POV renderings, the drawing that comes before the carving, the painting, and the finished piece."], "tiles": [{"src": "img/ill0_0.jpg", "cap": "Watercolor", "ar": "517 / 387"}, {"src": "img/ill0_1.jpg", "cap": "Rendering", "ar": "517 / 344"}, {"src": "img/ill1_2.jpg", "cap": "Elevation", "ar": "517 / 387"}, {"src": "img/ill1_3.jpg", "cap": "Elevation", "ar": "518 / 387"}], "more": "4 more in this set, plus the Lake Monster set (20 images) and the Adventure Island Water Park set (11 images)."}, "painting": {"label": "Painting", "title": "Painting", "minw": 300, "paras": ["Xuemei has loved expressing herself in pencil and paint since childhood. In high school she entered a fine-arts high school and began formal painting training; her strong realist foundation earned her a place in the Stage Design Department of the Central Academy of Drama, where, beyond black-and-white and color, she learned to read a space and a life story through space, light, and sound."], "tiles": [{"src": "img/paint0_0.jpg", "cap": "Oil painting", "ar": "510 / 634"}, {"src": "img/paint0_1.jpg", "cap": "Oil painting", "ar": "510 / 686"}, {"src": "img/paint1_0.jpg", "cap": "Oil painting", "ar": "510 / 354"}, {"src": "img/paint1_1.jpg", "cap": "Oil painting", "ar": "510 / 819"}, {"src": "img/paint1_2.jpg", "cap": "Oil painting", "ar": "511 / 379"}, {"src": "img/paint2_1.jpg", "cap": "Oil painting", "ar": "510 / 660"}, {"src": "img/paint2_2.jpg", "cap": "Sketch", "ar": "510 / 526"}, {"src": "img/paint3_0.jpg", "cap": "Sketch", "ar": "510 / 519"}, {"src": "img/paint3_1.jpg", "cap": "Chinese painting", "ar": "509 / 364"}], "more": "5 more paintings and sketches."}}, "projects": [{"tab": "park", "title": "Snoopy’s “Imagination Adventure”", "ctitle": "Snoopy’s “Imagination Adventure”", "meta": "2025–Present · Creative Director", "img": "img/tp_snoopy.jpg", "facts": [{"k": "Role", "v": "Creative Director"}, {"k": "Years", "v": "2025–Present"}, {"k": "Location", "v": "E-DA Royal Hotel, Taiwan, China"}, {"k": "Client", "v": "E-Da Group and Peanuts team"}], "paras": ["Creative Director and Consulting Partner for E-DA Royal Hotel's \"Snoopy's Imagination Adventure\" in Taiwan, collaborating directly with IP holder Peanuts Worldwide and WildBrain CPLG.", "Primary creative presentation lead, presenting concepts, design strategies, and creative direction to the client, IP stakeholders, and project teams throughout the concept phase, and coordinating design teams in China and Taiwan."], "tiles": [{"src": "img/sn_cafe.jpg", "cap": "Snoopy Cafe · 28 images", "ar": "1018 / 195"}, {"src": "img/sn_rooms.jpg", "cap": "Rooms · 112 images", "ar": "1018 / 199"}, {"src": "img/sn_shop.jpg", "cap": "Dream Journey Shop · 9 images", "ar": "1018 / 196"}, {"src": "img/sn_public.jpg", "cap": "Public Area · 10 images", "ar": "1018 / 200"}], "more": "Loading Area (3 images) and FEC-Snoopy Dream Journey (5 zones)."}, {"tab": "park", "title": "Minion Land", "ctitle": "Minion Land", "meta": "2019–2021 · Production Art Director", "img": "img/tp_minion.jpg", "facts": [{"k": "Role", "v": "Production Art Director"}, {"k": "Years", "v": "2019–2021"}, {"k": "Location", "v": "Universal Beijing Resort, Beijing, China"}, {"k": "Client", "v": "Universal Creative"}], "paras": ["Art Directing vendors through schematic drawing, Sampling, to fabrication and installation pipeline for multiple packages, including Facade package, Food Carts package, Props package, Scanner package and Key Characters pieces through the land.", "Schematic Design · DD & Fabrication Drawing · Sampling & Fabrication Buy-off · Field Direction · Installation"], "tiles": [{"src": "img/mn_show.jpg", "cap": "Show Space · 3 images", "ar": "1018 / 235"}, {"src": "img/mn_lair.jpg", "cap": "The Lair, Villain Restaurant · 23 images", "ar": "1018 / 237"}], "more": "Facades (2 images), Minions Figure, On Site Photo and Food Carts."}, {"tab": "park", "title": "Lake Monster", "ctitle": "Lake Monster", "meta": "2017–2018 · Design Lead", "img": "img/tp_lake.jpg", "facts": [{"k": "Role", "v": "Design Lead"}, {"k": "Years", "v": "2017–2018"}, {"k": "Location", "v": "Legend, Changbai Mountain, Jilin, China"}, {"k": "Client", "v": "Adirondack Studios"}], "paras": ["Led the full project pipeline, from storytelling and concept design through fabrication and on-site installation.", "Created storyboards for media vendors and art directed media production; guided and supervised show set vendors from SD drawings through sampling, buy-offs, and on-site installation."], "tiles": [{"src": "img/tp_lake.jpg", "cap": "Cover image", "ar": "1153 / 195"}], "more": "Show Space (12 images), Storyboard (8), Samples (9) and On Site (10)."}, {"tab": "park", "title": "Adventure Island Water Park", "ctitle": "Adventure Island Water Park", "meta": "2018 · Design Lead", "img": "img/tp_adventure.jpg", "facts": [{"k": "Role", "v": "Design Lead"}, {"k": "Years", "v": "2018"}], "paras": [], "tiles": [{"src": "img/tp_adventure.jpg", "cap": "Cover image", "ar": "1151 / 225"}], "more": "this project page asks for its own password on the live site, so its text and images are not shown here."}, {"tab": "park", "title": "AIO", "ctitle": "AIO", "meta": "2022 · Lead Designer (Sr. Show Set Designer)", "img": "img/tp_aio.jpg", "facts": [{"k": "Role", "v": "Lead Designer (Sr. Show Set Designer)"}, {"k": "Years", "v": "2022"}, {"k": "Location", "v": "Middle East"}, {"k": "Client", "v": "Falcon's Treehouse"}], "paras": ["AiO is the next generation in location-based family entertainment. It's the world's first living, breathing, connected intelligent, experiential center. As an awe-inspiring location that includes ecologically-conscious edutainment and breathtaking visuals, it's custom-designed to include attractions that appeal to everyone, from a small child all the way up to grandparents and everyone in between.", "Led brainstorming sessions, attraction direction development, and spatial design throughout the project. Guided the design team in developing design deliverables and presentation packages. Managed outsourced design subcontractors throughout the design package development process."], "tiles": [{"src": "img/tp_aio.jpg", "cap": "Cover image", "ar": "1152 / 225"}], "more": "17 sketches, bubble diagrams, detail studies, elevations and massing perspectives."}, {"tab": "park", "title": "How to Train Your Dragon – Dragon Gliders", "ctitle": "How to Train Your Dragon – Dragon Gliders", "meta": "2015–2016 · Illustrator and Theme Finish Consultant", "img": "img/tp_dragon.jpg", "facts": [{"k": "Role", "v": "Illustrator and Theme Finish Consultant"}, {"k": "Years", "v": "2015–2016"}, {"k": "Location", "v": "MOTIONGATE Dubai, United Arab Emirates (UAE)"}, {"k": "Client", "v": "Adirondack Studios"}], "paras": ["For the Dragon Gliders dark ride, she was responsible for the colored elevations, sections, and plans in the area development design delivery, all hand painted in watercolor. The work covers Berk Village, the Viking totems, and a different rockwork effect for each scene. She also gave on-site theme finish training and guidance to the sculpting vendors."], "tiles": [{"src": "img/tp_dragon.jpg", "cap": "Cover image", "ar": "1153 / 202"}], "more": "18 site photos, design-package illustrations and theme finish details."}, {"tab": "park", "title": "Dinoland", "ctitle": "Dinoland", "meta": "2018 · Concept Designer (Lead Designer)", "img": "img/tp_dinoland.jpg", "facts": [{"k": "Role", "v": "Concept Designer (Lead Designer)"}, {"k": "Years", "v": "2018"}, {"k": "Location", "v": "Hangzhou Dinosaur Park, China"}, {"k": "Client", "v": "ADK"}], "paras": ["Concept design for a dinosaur-themed ride. Served as one of the lead designers for this concept design project.", "Participated in brainstorming sessions, story development, attraction direction planning, storyboard creation, and spatial design throughout the project. Communicated directly with the client and presented design concepts and creative strategies during client presentations."], "tiles": [{"src": "img/tp_dinoland.jpg", "cap": "Cover image", "ar": "1153 / 225"}], "more": "the full ride story and 11 boards: story concept, characters, plan, queue area, preshow, loading area, show storyboard, props, ride car and helicopter concepts."}, {"tab": "theater", "title": "Sunrise", "ctitle": "Sunrise", "meta": "2026 · Scenic Designer", "img": "img/th_sunrise.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}, {"k": "Year", "v": "2026"}, {"k": "Venue", "v": "Great China Theater"}], "paras": [], "tiles": [{"src": "img/sun0_0.jpg", "cap": "Performance photo", "ar": "569 / 425"}, {"src": "img/sun0_1.jpg", "cap": "Performance photo", "ar": "567 / 425"}, {"src": "img/sun1_0.jpg", "cap": "Performance photo", "ar": "568 / 319"}, {"src": "img/sun1_1.jpg", "cap": "Performance photo", "ar": "567 / 319"}, {"src": "img/sun1_2.jpg", "cap": "Performance photo", "ar": "568 / 425"}, {"src": "img/sun1_3.jpg", "cap": "Performance photo", "ar": "567 / 425"}], "more": "4 more images."}, {"tab": "theater", "title": "Female Stage Beauty", "ctitle": "Complete Female Stage Beauty", "meta": "2012 · Scenic Designer", "img": "img/th_fsb.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}, {"k": "Year", "v": "2012"}], "paras": [], "tiles": [{"src": "img/th_fsb.jpg", "cap": "Cover image", "ar": "1153 / 202"}], "more": "12 images: performance photos, renderings and a model."}, {"tab": "theater", "title": "Present Laughter", "ctitle": "Present Laughter", "meta": "2012 · Scenic Designer", "img": "img/th_present.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}, {"k": "Year", "v": "2012"}], "paras": [], "tiles": [{"src": "img/th_present.jpg", "cap": "Cover image", "ar": "1153 / 202"}], "more": "9 images: performance photos and drawings."}, {"tab": "theater", "title": "Meirenjiao", "ctitle": "Meirenjiao", "meta": "Scenic Designer", "img": "img/th_meirenjiao.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}], "paras": [], "tiles": [{"src": "img/th_meirenjiao.jpg", "cap": "Cover image", "ar": "1153 / 202"}], "more": "6 images."}, {"tab": "theater", "title": "The Love Trap", "ctitle": "The Love Trap", "meta": "2018 · Scenic Designer", "img": "img/th_lovetrap.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}, {"k": "Year", "v": "2018"}], "paras": [], "tiles": [{"src": "img/th_lovetrap.jpg", "cap": "Cover image", "ar": "1152 / 201"}], "more": "3 images: performance photos and the poster."}, {"tab": "theater", "title": "Love in 1979", "ctitle": "Love in 1979", "meta": "2015 · Scenic Designer", "img": "img/th_love1979.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}, {"k": "Year", "v": "2015"}, {"k": "Location", "v": "Tianjin People's Art Theatre Experimental Theatre"}, {"k": "Client", "v": "Tianjin People's Art Theatre"}], "paras": [], "tiles": [{"src": "img/th_love1979.jpg", "cap": "Cover image", "ar": "1153 / 202"}], "more": "7 images: poster and performance photos."}, {"tab": "theater", "title": "Arcadia", "ctitle": "Arcadia", "meta": "2013 · Scenic Designer", "img": "img/th_arcadia.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}, {"k": "Year", "v": "2013"}], "paras": [], "tiles": [{"src": "img/th_arcadia.jpg", "cap": "Cover image", "ar": "1153 / 202"}], "more": "2 images: performance photo and rendering."}, {"tab": "theater", "title": "Traditional Huangmei Opera", "ctitle": "Traditional Huangmei Opera", "meta": "Scenic Designer", "img": "img/th_huangmei.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}], "paras": [], "tiles": [{"src": "img/th_huangmei.jpg", "cap": "Cover image", "ar": "1153 / 173"}], "more": "5 photos."}, {"tab": "theater", "title": "Other Design Projects", "ctitle": "Other Design Projects", "meta": "Scenic Designer", "img": "img/th_other.jpg", "facts": [{"k": "Role", "v": "Scenic Designer"}], "paras": ["Rosencrantz and Guildenstern Are Dead (2011) · The Visit (2012) · Medea (2011) · Some Models · Selected Theater Design Works (2000)"], "tiles": [{"src": "img/th_other.jpg", "cap": "Cover image", "ar": "1153 / 225"}], "more": "17 renderings, models and photos across these productions."}]};
+var ORDER=['about','park','theater','finish','illustration','painting'];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function tiles(list,minw){return '<div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,'+minw+'px),1fr))">'+list.map(function(t){return '<figure><button type="button" class="tile" data-src="'+esc(t.src)+'" data-cap="'+esc(t.cap)+'" aria-label="Enlarge: '+esc(t.cap)+'"><img src="'+esc(t.src)+'" alt="'+esc(t.cap)+'" loading="lazy" style="aspect-ratio:'+t.ar+'"></button><figcaption>'+esc(t.cap)+'</figcaption></figure>';}).join('')+'</div>';}
+function head(eyebrow,title,paras){return '<div class="head"><div class="eyebrow">'+esc(eyebrow)+'</div><h1 class="ptitle">'+esc(title)+'</h1>'+paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';}
+function more(m){return m?'<p class="more"><strong>Also on the live site:</strong> '+esc(m)+'</p>':'';}
+function render(){
+var h=location.hash; if(h.indexOf('#/')!==0){ if(!render.done){h='#/about';} else return; }
+render.done=true;
+var parts=h.slice(2).split('/'), view=parts[0], proj=view==='project'?D.projects[+parts[1]]:null;
+if(view!=='about'&&!proj&&!D.tabs[view]) view='about';
+var active=proj?proj.tab:view;
+document.getElementById('tabs').innerHTML=ORDER.map(function(id){return '<a href="#/'+id+'"'+(id===active?' class="on" aria-current="page"':'')+'>'+(id==='about'?'About':esc(D.tabs[id].label))+'</a>';}).join('');
+var about=document.getElementById('about'), page=document.getElementById('page');
+about.hidden=view!=='about'; page.hidden=view==='about';
+if(view==='about'){document.title='Xuemei Cao · Design Director';}
+else if(proj){
+page.innerHTML='<a class="back" href="#/'+proj.tab+'">← '+esc(D.tabs[proj.tab].label)+'</a>'+head(D.tabs[proj.tab].label,proj.title,proj.paras)+'<div class="facts">'+proj.facts.map(function(f){return '<div><div class="k">'+esc(f.k)+'</div><div class="v">'+esc(f.v)+'</div></div>';}).join('')+'</div>'+tiles(proj.tiles,proj.tiles.length>1&&proj.tab==='theater'?380:460)+more(proj.more);
+document.title=proj.title+' · Xuemei Cao';
+}else{
+var t=D.tabs[view], html=head('Portfolio',t.title,t.paras);
+if(t.tiles){html+=tiles(t.tiles,t.minw||460)+more(t.more);}
+else{html+='<div class="cards">'+D.projects.map(function(p,i){return p.tab!==view?'':'<a class="card" href="#/project/'+i+'"><div class="pic"><img src="'+esc(p.img)+'" alt="'+esc(p.ctitle)+'" loading="lazy"></div><div class="txt"><div><div class="t">'+esc(p.ctitle)+'</div><div class="m">'+esc(p.meta)+'</div></div><span class="go" aria-hidden="true" style="font-size:24px">→</span></div></a>';}).join('')+'</div>';}
+page.innerHTML=html; document.title=t.title+' · Xuemei Cao';
+}
+window.scrollTo(0,0);
+}
+var Z=document.getElementById('zoom');
+function closeZ(){Z.classList.remove('on');}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tile');if(b){document.getElementById('zimg').src=b.dataset.src;document.getElementById('zimg').alt=b.dataset.cap;document.getElementById('zcap').textContent=b.dataset.cap;Z.classList.add('on');document.getElementById('zclose').focus();}else if(e.target===Z||e.target.id==='zclose'){closeZ();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeZ();});
+window.addEventListener('hashchange',render); render();
+</script>
+</body>
+</html>
